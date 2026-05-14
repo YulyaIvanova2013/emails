@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>EMAILS(81 задание ФИПИ)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #0984e3, #00cec9, #fd79a8, #fdcb6e, #6c5ce7);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #2d3436;
+      padding: 0.75rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    header {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 1rem;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 32px rgba(9, 132, 227, 0.3);
+      text-align: center;
+      animation: slideDown 0.6s ease;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.5px;
+    }
+    header p { font-size: 0.95rem; color: #636e72; font-weight: 500; }
+    .nav-links { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.9rem 1.5rem;
+      background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%);
+      color: white; text-decoration: none; border-radius: 12px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.95rem;
+      border: none; box-shadow: 0 4px 12px rgba(9, 132, 227, 0.4);
+      transition: all 0.3s ease; cursor: pointer;
+      min-height: 44px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(9, 132, 227, 0.5); }
+    .btn:active { transform: translateY(0); }
+    .card {
+      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+      border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12); animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif; font-size: 1.4rem; margin-bottom: 1rem;
+      background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700;
+    }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+    .filter-btn {
+      padding: 0.9rem 1rem; background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%);
+      border: none; border-radius: 10px; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700; color: white;
+      transition: all 0.3s ease; box-shadow: 0 3px 10px rgba(9, 132, 227, 0.3); text-align: center;
+      min-height: 44px;
+    }
+    .filter-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 5px 15px rgba(9, 132, 227, 0.4); }
+    .filter-btn.active { background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); box-shadow: 0 4px 15px rgba(253, 121, 168, 0.5); }
+    .filter-btn:active { transform: translateY(0); }
+    .search-box {
+      width: 100%; padding: 0.9rem; border: 2px solid #dfe6e9; border-radius: 12px;
+      font-size: 0.95rem; font-family: 'Poppins', sans-serif; margin-bottom: 1rem;
+      outline: none; transition: all 0.3s ease;
+      min-height: 44px;
+    }
+    .search-box:focus { border-color: #0984e3; box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.15); }
+    .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+    .task-btn {
+      padding: 1rem 0.5rem; background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%);
+      border: none; border-radius: 10px; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem; text-align: center; color: white;
+      transition: all 0.3s ease; box-shadow: 0 3px 10px rgba(9, 132, 227, 0.3);
+      min-height: 44px;
+    }
+    .task-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 18px rgba(9, 132, 227, 0.5); }
+    .task-btn:active { transform: translateY(0) scale(1); }
+    .modal {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; z-index: 1000;
+      opacity: 0; pointer-events: none; transition: all 0.3s ease; padding: 0.75rem;
+    }
+    .modal.active { opacity: 1; pointer-events: auto; }
+    .modal-content {
+      background: white; padding: 1.5rem; border-radius: 16px; max-width: 650px; width: 100%;
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      position: relative; animation: modalSlide 0.3s ease;
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: scale(0.9) translateY(-20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .close-btn {
+      position: absolute; top: 1rem; right: 1rem; font-size: 1.75rem; cursor: pointer;
+      color: #b2bec3; line-height: 1; transition: all 0.3s ease; width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center; border-radius: 50%;
+      min-height: 44px; min-width: 44px;
+    }
+    .close-btn:hover { color: #d63031; background: #ffeaa7; transform: rotate(90deg); }
+    .view-section {
+      margin-top: 1.25rem; padding: 1.25rem; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 12px; border-left: 4px solid #0984e3;
+    }
+    .view-section h3 { font-family: 'Montserrat', sans-serif; color: #0984e3; margin-bottom: 0.75rem; font-size: 1.1rem; font-weight: 700; }
+    .view-section p { white-space: pre-line; line-height: 1.7; color: #2d3436; font-size: 0.95rem; }
+    .tag {
+      display: inline-block; background: linear-gradient(135deg, #0984e3 0%, #00cec9 100%);
+      color: white; padding: 0.4rem 0.8rem; border-radius: 8px;
+      font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700;
+      margin-bottom: 0.75rem; box-shadow: 0 3px 8px rgba(9, 132, 227, 0.3);
+    }
+    .task-info {
+      font-size: 0.9rem; color: #636e72; margin: 0.75rem 0; font-weight: 500;
+      padding: 0.75rem; background: #fff5f5; border-radius: 8px; border-left: 3px solid #fd79a8;
+    }
+    .back-link { text-align: center; margin-top: 1.5rem; padding-bottom: 1.5rem; }
+    .back-link a {
+      color: white; text-decoration: none; font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1rem; padding: 0.75rem 1.75rem;
+      background: rgba(255, 255, 255, 0.25); border-radius: 10px; backdrop-filter: blur(5px);
+      transition: all 0.3s ease; display: inline-block; min-height: 44px; line-height: 44px;
+    }
+    .back-link a:hover { background: rgba(255, 255, 255, 0.35); transform: translateY(-2px); }
+
+    /* MOBILE ADAPTATION */
+    @media (max-width: 768px) {
+      body { padding: 0.5rem; }
+      header { padding: 1.25rem 0.75rem; margin-bottom: 0.75rem; }
+      header h1 { font-size: 1.5rem; }
+      header p { font-size: 0.85rem; }
+      .nav-links { gap: 0.5rem; margin-bottom: 1rem; }
+      .btn { padding: 0.8rem 1.2rem; font-size: 0.9rem; }
+      .card { padding: 1rem; margin-bottom: 1rem; border-radius: 12px; }
+      h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+      .filters { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+      .filter-btn { font-size: 0.8rem; padding: 0.8rem 0.6rem; }
+      .search-box { padding: 0.8rem; font-size: 0.9rem; margin-bottom: 0.75rem; }
+      .task-grid { grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+      .task-btn { padding: 0.9rem 0.4rem; font-size: 0.95rem; }
+      .modal-content { padding: 1.25rem 1rem; border-radius: 12px; max-height: 95vh; }
+      .view-section { padding: 1rem; margin-top: 1rem; }
+      .view-section h3 { font-size: 1rem; }
+      .view-section p { font-size: 0.9rem; line-height: 1.6; }
+      .tag { font-size: 0.8rem; padding: 0.35rem 0.7rem; }
+      .task-info { font-size: 0.85rem; padding: 0.65rem; }
+      .close-btn { font-size: 1.5rem; top: 0.75rem; right: 0.75rem; }
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.3rem; }
+      header p { font-size: 0.8rem; }
+      .filters { grid-template-columns: 1fr; }
+      .filter-btn { font-size: 0.85rem; padding: 0.9rem; }
+      .task-grid { grid-template-columns: repeat(3, 1fr); }
+      .task-btn { padding: 0.85rem 0.3rem; font-size: 0.9rem; }
+      .btn { width: 100%; justify-content: center; }
+      .nav-links { flex-direction: column; }
+    }
+
+    @media (max-width: 360px) {
+      .task-grid { grid-template-columns: repeat(2, 1fr); }
+      header h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>EMAILS</h1>
+      <p>Банк ФИПИ: 81 задание</p>
+    </header>
+
+    <div class="nav-links">
+    </div>
+
+    <div id="tasks" class="card">
+      
+      <div class="filters">
+        <button class="filter-btn active" data-theme="all">📋 Все задания</button>
+        <button class="filter-btn" data-theme="School">🏫 School</button>
+        <button class="filter-btn" data-theme="Future Profession">💼 Future Profession</button>
+        <button class="filter-btn" data-theme="Foreign Languages">🗣️ Foreign Languages</button>
+        <button class="filter-btn" data-theme="Family">👨‍‍👧👦 Family</button>
+        <button class="filter-btn" data-theme="Household Chores">🧹 Household Chores</button>
+        <button class="filter-btn" data-theme="Shopping">🛍️ Shopping</button>
+        <button class="filter-btn" data-theme="Hobbies">🎯 Hobbies</button>
+        <button class="filter-btn" data-theme="Sport">⚽ Sport</button>
+        <button class="filter-btn" data-theme="Healthy Lifestyle">🍎 Healthy Lifestyle</button>
+        <button class="filter-btn" data-theme="Holidays">🌴 Holidays</button>
+        <button class="filter-btn" data-theme="Holiday & Celebrations">🎉 Holiday & Celebrations</button>
+        <button class="filter-btn" data-theme="Music">🎵 Music</button>
+        <button class="filter-btn" data-theme="Theatre & Cinema & Museum">🎭 Theatre & Cinema & Museum</button>
+        <button class="filter-btn" data-theme="Reading">📚 Reading</button>
+        <button class="filter-btn" data-theme="TV">📺 TV</button>
+        <button class="filter-btn" data-theme="Mobile Phones">📱 Mobile Phones</button>
+        <button class="filter-btn" data-theme="Internet">🌐 Internet</button>
+        <button class="filter-btn" data-theme="Ecology">🌍 Ecology</button>
+        <button class="filter-btn" data-theme="Travelling">✈️ Travelling</button>
+        <button class="filter-btn" data-theme="Pets & Animals">🐾 Pets & Animals</button>
+        <button class="filter-btn" data-theme="The Weather">🌤️ The Weather</button>
+        <button class="filter-btn" data-theme="Russia">🇷🇺 Russia</button>
+        <button class="filter-btn" data-theme="Other">📁 Other</button>
+      </div>
+      
+      <input type="text" class="search-box" id="searchInput" placeholder="🔍 Поиск по номеру...">
+      <div class="task-grid" id="taskGrid"></div>
+    </div>
+
+    <div class="modal" id="taskModal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div class="tag" id="modalTheme"></div>
+        <h2 id="modalTitle"></h2>
+        <p class="task-info">📝 Напишите ответ: 100–120 слов. Помните правила оформления email.</p>
+        <div class="view-section">
+          <h3>📩 Задание:</h3>
+          <p id="modalPrompt"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-link">
+      <a href="#">↑ Наверх</a>
+    </div>
+  </div>
+
+  <script>
+    const tasks = [
+      { id: 1, theme: "School", prompt: "From: Ann@mail.uk | Subject: School clubs\n\n… Our teacher has announced that a Theatre Group is starting next month. I'm going to join the club and see if I enjoy being on stage. ...\n\n❓ What do you do after your classes?\n❓ What club in your school is the most interesting, why do you think so?\n❓ How long does it take you to do your homework?" },
+      { id: 9, theme: "School", prompt: "From: Emily@mail.uk | Subject: Coming late\n\n… Last month I was late for my classes several times. Though I wasn't late on purpose and it wasn't actually my fault, I was punished. …\n\n❓ Do any students in your class sometimes come too late to school?\n❓ What are their usual reasons for coming late?\n❓ Is there any punishment for late comers at your school and what is it?" },
+      { id: 13, theme: "School", prompt: "From: Andrew@mail.uk | Subject: School\n\n… We have lots of optional courses at school but I spend so much time on my main subjects that I have no time for anything else . …\n\n❓ What school subject do you find the most difficult and why?\n❓ How much time do you need to do your homework?\n❓ How do you spend your time after classes?" },
+      { id: 15, theme: "School", prompt: "From: Jim@mail.uk | Subject: School subjects\n\n… Next month I'll choose my subjects for the next year. I want to continue learning languages. I also need to improve my academic results in general. …\n\n❓ How many lessons do you usually have a day?\n❓ What foreign languages can you learn at school?\n❓ What subject do you find the most important for your future career, and why?" },
+      { id: 37, theme: "School", prompt: "From: Ben@mail.uk | Subject: School clubs\n\n... I've just joined our school Drama club. We give performances in English and in French. Our parents and classmates think that our performances are very good. …\n\n❓ What do you like most about your school?\n❓ What school clubs do you have?\n❓ Have you joined any of your school clubs, and why?" },
+      { id: 38, theme: "School", prompt: "From: Harry@mail.uk | Subject: The end of the school year\n\n… The end of the school year is usually a very stressful time for me. We have to take lots of tests and exams. The only thing that makes me happy is that the holidays are coming. …\n\n❓ What exams are you taking this year?\n❓ How do you prepare for your English exam?\n❓ What are your plans for the coming summer holidays?" },
+      { id: 41, theme: "School", prompt: "From: Jane@mail.uk | Subject: Exam preparation\n\n… It's the end of the year and exams are coming. Although I have good marks and I have time to revise everything, I feel nervous about my exams. …\n\n❓ What exam do you find the most difficult this year?\n❓ How do you get ready for it?\n❓ What do you do not to be nervous before exams?" },
+      { id: 42, theme: "School", prompt: "From: Andrew@mail.uk | Subject: My new school\n\n… I had to change school because we had moved to a new house. My new school is right next to it. It is very convenient but everything is so strange here: new rules, a new uniform, new people. I haven't made any friends yet. …\n\n❓ How long does it take you to get to your school?\n❓ What clothes do you wear to school?\n❓ How do you spend time with your school friends?" },
+      { id: 49, theme: "School", prompt: "From: Kate@mail.uk | Subject: School\n\n… Tomorrow will be Wednesday, my favourite day at school. We don't have too many lessons and I can attend my History Drama Club. …\n\n❓ How many lessons do you usually have a day?\n❓ What's your favourite subject at school, and why?\n❓ What after-class activities can students do in your school?" },
+      { id: 55, theme: "School", prompt: "From: Sam@mail.uk | Subject: School\n\n... I've just changed school. I'm fond of Mathematics and it's the major subject in my new school. The only thing I don't like here is too much homework! …\n\n❓ What is your favourite subject?\n❓ How long does it take you to do your homework?\n❓ What do you do in your free time?" },
+      { id: 65, theme: "School", prompt: "From: Nick@mail.uk | Subject: School friends\n\n… We've moved house and now I have to go to a new school. It's a pity because I liked my old school and I had a lot of friends there. …\n\n❓ What do you like most about your school?\n❓ Have you got a lot of friends at school?\n❓ What do you usually do with your school friends in your free time?" },
+      { id: 76, theme: "School", prompt: "From: Molly@mail.uk | Subject: School exams\n\n… I'm having a very busy time now as I'm getting ready for my exams. As far as I know, all students in Russia have to take school exams too. …\n\n❓ When are you going to have your exams?\n❓ What exams have you chosen and why?\n❓ What are your plans for the summer holidays?" },
+      { id: 5, theme: "Future Profession", prompt: "From: Ann@mail.uk | Subject: Future profession\n\n… I joined the ballet school when I was five. I love dancing and I want to become a dance teacher in the future. So I'm going to take classes at the Ballet Dance Academy one day. ...\n\n❓ What subjects are you good at?\n❓ When did you begin making plans for the future?\n❓ What job would you like to do in the future, and why?" },
+      { id: 17, theme: "Future Profession", prompt: "From: Sophie@mail.uk | Subject: Future profession\n\n... I love history so much that maybe I'll become a historian in the future. ...\n\n❓ What school subjects do you find the most important?\n❓ Is there any school subject that you'd like to study more and why?\n❓ What career would you like to choose in the future?" },
+      { id: 20, theme: "Future Profession", prompt: "From: Alice@mail.uk | Subject: Career plans\n\n… Time has come to choose a profession for the future. I'm still thinking about it but I really don't know what career to choose. …\n\n❓ What would you like to be in the future?\n❓ Will you use English for your future job?\n❓ What do your parents advise you to be?" },
+      { id: 25, theme: "Future Profession", prompt: "From: Ben@mail.uk | Subject: News\n\n… Sometimes I hate our school radio because they talk about things everyone knows. And news should be fresh! One day I will be a reporter and will make really good news . …\n\n❓ How do you get to know what's happening in the world?\n❓ What are you going to be?\n❓ Do you think English will be necessary for your future career and why?" },
+      { id: 39, theme: "Future Profession", prompt: "From: Ben@mail.uk | Subject: Future career\n\n… Yesterday I did a test to see which job is the best for me. According to the results I should become a doctor. But it is absolutely impossible because I am afraid of blood. …\n\n❓ What future career would you like to have, and why?\n❓ Do your parents agree with your choice?\n❓ In what way will English be useful for your career?" },
+      { id: 70, theme: "Future Profession", prompt: "From: Henry@mail.uk | Subject: Career plans\n\n… My family runs a family business. My dad wants me to go into the family business after I finish school. But I'm not sure what I want to do in the future. …\n\n❓ What are your career plans?\n❓ What career do your parents advise you to choose?\n❓ Is there any job you wouldn't agree to do, why yes or no?" },
+      { id: 10, theme: "Foreign Languages", prompt: "From: Andrew@mail.uk | Subject: Learning foreign languages\n\n… They say it's never too late to learn something new. My Grandma decided to prove that and took up a course of French! And she absolutely loves it! …\n\n❓ What do you find most difficult in learning English?\n❓ What do you do to improve your English outside the classroom?\n❓ What's the best way to learn a foreign language?" },
+      { id: 12, theme: "Foreign Languages", prompt: "From: Ben@mail.uk | Subject: Learning foreign languages\n\n… I am so fond of Japanese cartoons that I've decided to learn Japanese. Mum says it's hard, but I think it's worth it. Besides, their writing is cool! …\n\n❓ What languages do you learn at school?\n❓ What other language would you like to learn and why?\n❓ What do you think about my choice of Japanese?" },
+      { id: 31, theme: "Foreign Languages", prompt: "From: Emily@mail.uk | Subject: Learning foreign languages\n\n… We are having a Maths test tomorrow. It makes me feel scared! I would rather have three language tests instead of one Maths test. I really find learning foreign languages interesting and not difficult at all. …\n\n❓ What subject is the most difficult for you?\n❓ What do you do to improve your English?\n❓ What language apart from English would you like to learn and why?" },
+      { id: 57, theme: "Foreign Languages", prompt: "From: Ann@mail.uk | Subject: Learning foreign languages\n\n... At school I have to choose a second foreign language to learn. The problem is that I cannot make a choice about what language to take. …\n\n❓ When did you start learning English?\n❓ What do you do to improve your English?\n❓ What foreign language besides English would you like to learn, and why?" },
+      { id: 7, theme: "Family", prompt: "From: Ann@mail.uk | Subject: Family gatherings\n\n… We have a special tradition in our family. The last weekend of every month we cook and have a meal together: my parents, my sister Jenny and me. …\n\n❓ How do you spend time with your family?\n❓ When do you give each other presents?\n❓ What do you do to help your parents about the house?" },
+      { id: 30, theme: "Family", prompt: "From: Lily@mail.uk | Subject: Family holidays\n\n...Yesterday we celebrated Thanksgiving. This is one of our favourite family holidays when we all get together. And my mother makes a wonderful pumpkin pie! ...\n\n❓ What holiday do you like most and why?\n❓ How do you celebrate your birthday?\n❓ What present would you like to get for your next birthday?" },
+      { id: 61, theme: "Family", prompt: "From: Jane@mail.uk | Subject: Family gatherings\n\n… Our grandparents visited us this weekend. We had a great time and enjoyed a delicious lunch all together. …\n\n❓ Do you enjoy having family meals, and why yes or no?\n❓ On what occasions do you have special family meals?\n❓ Who is the best cook in your family?" },
+      { id: 3, theme: "Household Chores", prompt: "From: Jane@mail.uk | Subject: Household chores\n\n… My parents work long hours and don't have enough time for the household chores. My sister and I try to help them as much as we can, and our parents have more time to spend with us . …\n\n❓ What do you do to help your parents about the house?\n❓ Who usually does the shopping in your family?\n❓ What do you enjoy doing all together when you have free time?" },
+      { id: 4, theme: "Household Chores", prompt: "From: Ben@mail.uk | Subject: Housework\n\n… I am a bit sad because I have just quarrelled with my mum. I didn't want to wash the dishes and make my bed because there was an interesting film on TV . …\n\n❓ Do you think children should help their parents with the housework, why or why not?\n❓ What do you usually do about the house?\n❓ What housework do you dislike?" },
+      { id: 18, theme: "Household Chores", prompt: "From: Ben@mail.uk | Subject: Housework\n\n… I am a bit sad because I have just quarrelled with my mum. I didn't want to wash the dishes and make my bed because there was an interesting film on TV . …\n\n❓ Do you think children should help their parents with the housework, why or why not?\n❓ What do you usually do about the house?\n❓ What housework do you dislike?" },
+      { id: 80, theme: "Household Chores", prompt: "From: Laura@mail.uk | Subject: Russian daily life\n\n…I've read that Russian families often live in flats rather than houses. That seems quite different from where I am from.\n\n❓ What are Russian homes usually like inside?\n❓ Do teenagers in Russia help their parents with housework?\n❓ What is your usual day like during the school year?" },
+      { id: 43, theme: "Shopping", prompt: "From: Ben@mail.uk | Subject: Clothes\n\n… My mum always says, \"There's no bad weather, there're bad clothes!\" That's why she keeps telling me to put on warm clothes even in spring. …\n\n❓ Do you agree with the English proverb about bad weather and bad clothes, and why?\n❓ What clothes do you prefer to wear out of school?\n❓ What are your favourite colours for clothes?" },
+      { id: 74, theme: "Shopping", prompt: "From: Mark@mail.uk | Subject: Pocket money\n\n… I saved some of my pocket money and have bought a new computer game. I'm glad that I didn't have to ask my parents to buy it for me. It would be great to find a job next summer. …\n\n❓ How do you get your pocket money?\n❓ What do Russian teenagers usually buy with their pocket money?\n❓ Would you like to get a summer job, and why yes or no?" },
+      { id: 2, theme: "Hobbies", prompt: "From: Jim@mail.uk | Subject: New Year resolutions\n\n… On December 31st I usually write my New Year resolutions. Unfortunately I don't usually keep them. But this year I decided to be persistent: to make a resolution and keep it. ...\n\n❓ Do you make New Year resolutions, why or why not?\n❓ What new hobby or new sport would you like to try?\n❓ What do you usually do in your free time?" },
+      { id: 53, theme: "Hobbies", prompt: "From: Ben@mail.uk | Subject: Hobby\n\n… I have decided to take up collecting stamps as my new hobby. My uncle is a traveller and often brings me stamps from different countries. …\n\n❓ What hobbies are popular with Russian teenagers?\n❓ What hobby would you like to take up, and why?\n❓ Do your friends share your interests?" },
+      { id: 64, theme: "Hobbies", prompt: "From: Mary@mail.uk | Subject: Hobbies\n\n… When I'm not at school or busy with homework, I spend most of my time playing chess. This is my hobby! …\n\n❓ What kinds of hobbies do you have?\n❓ How much time do you spend on them?\n❓ What skills do they develop?" },
+      { id: 69, theme: "Hobbies", prompt: "From: Steve@mail.uk | Subject: Collecting things\n\n… My elder brother has decided to collect mugs, imagine that. It's a nice collection but it takes up so much room. …\n\n❓ Why do people collect things?\n❓ What do you collect or what would you like to collect?\n❓ What other hobbies are popular with teenagers in your country?" },
+      { id: 22, theme: "Sport", prompt: "From: Andrew@mail.uk | Subject: Sports\n\n… You'll never believe it but I tried to run a marathon last Saturday. It was awful and in half an hour I was out of the race. So, now I realize how weak and unfit my body is. …\n\n❓ What do you do to keep fit?\n❓ What sports facilities do you have in your school?\n❓ What kind of sport do you find ideal for young people and why?" },
+      { id: 44, theme: "Sport", prompt: "From: Ben@mail.uk | Subject: Sport in everyday life\n\n… Yesterday our teacher asked us to stay after classes. A basketball star came to us to talk about sport in everyday life. The way he spoke about being a teenager was funny. He said he didn't like getting up early! …\n\n❓ When do you get up in the morning?\n❓ What do you do to keep fit?\n❓ Would you like to go in for sports professionally, and why?" },
+      { id: 48, theme: "Sport", prompt: "From: Ann@mail.uk | Subject: Sports\n\n… My brother has got a dangerous hobby – he has become a mountain biker. I worry about him. I would like him to spend more time at home. I wish he had chosen a safer entertainment. …\n\n❓ What indoor sports are most popular with teenagers in your country?\n❓ Why do teenagers often do extreme sports?\n❓ What kind of sport is your favourite?" },
+      { id: 71, theme: "Sport", prompt: "From: Andrew@mail.uk | Subject: Sports\n\n… I've decided to take up some sport to be fitter and feel better. …\n\n❓ What kinds of sports are popular with teenagers in Russia?\n❓ What sports facilities are there in your school?\n❓ What kind of sports competitions are usually held at your school?" },
+      { id: 72, theme: "Sport", prompt: "From: Mathew@mail.uk | Subject: Doing sports\n\n… As you know, I am a tennis club member. I go there regularly, but my best friend doesn't want to do any sport. …\n\n❓ Should people do sports, and why yes or no?\n❓ What sports do you like?\n❓ What do you do in your PE lessons?" },
+      { id: 8, theme: "Healthy Lifestyle", prompt: "From: Jim@mail.uk | Subject: Health\n\n... I have caught a bad cold. Most people hate being ill. But I sometimes like it. It gives me some time for my hobby. …\n\n❓ How often do you miss school because of health problems?\n❓ How can you entertain yourself when you are ill and have to stay indoors?\n❓ What do you do to stay healthy?" },
+      { id: 35, theme: "Healthy Lifestyle", prompt: "From: Ann@mail.uk | Subject: Diet\n\n… My friend has decided to become a model and has just gone on a diet. I told her that it could be dangerous but she wouldn't listen. Besides, she is a vegetarian, so there are not many products she can let herself eat now. …\n\n❓ Why do people become vegetarians?\n❓ What do you do to keep fit?\n❓ What food do you try to avoid?" },
+      { id: 11, theme: "Holidays", prompt: "From: Lily@mail.uk | Subject: Holidays\n\n… You've probably seen the photos which I took on my holiday. During the rainy days we are having now they bring back good memories! ...\n\n❓ Where did you spend your last summer holidays?\n❓ What did you do during your holidays?\n❓ What school holidays do you like most of all and why?" },
+      { id: 36, theme: "Holidays", prompt: "From: Nancy@mail.uk | Subject: Excursion\n\n… We are going on an excursion to a nearby town to see their chocolate factory. I've never seen how chocolate is made and I'm looking forward to this trip. …\n\n❓ Where have you been with your class?\n❓ What transport do you usually use when you go on a trip?\n❓ What events do you celebrate with your class?" },
+      { id: 63, theme: "Holidays", prompt: "From: Barbara@mail.uk | Subject: After school holidays\n\n… My school is over. I have passed all my exams and am looking forward to my holidays. …\n\n❓ How do you usually spend your holidays?\n❓ What are your plans for this summer?\n❓ Do you prefer to spend your holidays away from home, why yes or no?" },
+      { id: 51, theme: "Holiday & Celebrations", prompt: "From: Andrew@mail.uk | Subject: Mother's Day\n\n… It's Mother's Day next week, or Mothering Sunday. Dad and I are busy preparing a real surprise holiday for Mum. …\n\n❓ How is Mother's Day celebrated in Russia?\n❓ What presents do you usually give to your Mum?\n❓ What other family holidays do you celebrate?" },
+      { id: 52, theme: "Holiday & Celebrations", prompt: "From: Ben@mail.uk | Subject: Presents\n\n… My granny is such a kind person. She always brings us presents for everything we celebrate. And I love all her presents! …\n\n❓ What holidays do you celebrate with your family?\n❓ What is your favourite holiday and why?\n❓ What is the best present you've ever received?" },
+      { id: 54, theme: "Holiday & Celebrations", prompt: "From: Kate@mail.uk | Subject: Christmas time\n\n… It's Christmas time and we're having a Christmas fair next week at school. And all the money will go to charity. I just thought about making some ginger cookies for the event . …\n\n❓ What school events do you have during the school year?\n❓ What is the programme of your school New Year party?\n❓ What present would you like to get for the New Year?" },
+      { id: 58, theme: "Holiday & Celebrations", prompt: "From: Ben@mail.uk | Subject: Holidays\n\n… I've just returned from China. They were celebrating the Chinese New Year there. Lots of people were dressed like dragons. …\n\n❓ What are the most popular holidays in Russia?\n❓ What is your favourite holiday and why?\n❓ How do you celebrate it?" },
+      { id: 21, theme: "Music", prompt: "From: Andrew@mail.uk | Subject: Music lessons\n\n... My parents want me to do music. It's not what I really want to do but I have no choice. I've promised my parents to take at least 20 lessons. It means I won't have any free time for about three months! …\n\n❓ What do you do in your free time?\n❓ What kind of music do you like?\n❓ What musical instrument would you like to play, if any?" },
+      { id: 27, theme: "Music", prompt: "From: Harry@mail.uk | Subject: Music\n\n… Frankly, I don't understand why some people like classical music. I adore rock and usually listen to it on my way home from school. If my favourite band comes to our town, I'll definitely go to their concert. …\n\n❓ What kind of music do you like?\n❓ Do you think it is necessary to have music lessons at school, why?\n❓ What musical instrument would you like to play?" },
+      { id: 28, theme: "Theatre & Cinema & Museum", prompt: "From: Ben@mail.uk | Subject: Theatre\n\n… Last week I went to the theatre. It was a great performance and the actors were wonderful. I was impressed. …\n\n❓ Do you think it's exciting to be a famous actor and why?\n❓ When did you last see a theatrical performance?\n❓ Have you ever been to the Bolshoi Theatre?" },
+      { id: 29, theme: "Theatre & Cinema & Museum", prompt: "From: Emma@mail.uk | Subject: Museum\n\n… I've just returned from our local museum. I was surprised that a visit to a museum could be so enjoyable. ...\n\n❓ Do you find visiting museums interesting and why?\n❓ What museum would you like to set up, if any?\n❓ What do you enjoy doing in your free time?" },
+      { id: 14, theme: "Reading", prompt: "From: Harry@mail.uk | Subject: Reading\n\n... It may sound unusual, but my friend likes reading very much. As for me, I read only books from the school list. ...\n\n❓ What books do you like to read?\n❓ Do you prefer e-books or paper books and why?\n❓ What hobbies apart from reading are popular with your friends?" },
+      { id: 33, theme: "Reading", prompt: "From: Ben@mail.uk | Subject: Books\n\n… What an awful task – to read boring books all summer! And the list is so long! I like reading but the books I like are usually not my school's choice. …\n\n❓ How long is your school's list of books?\n❓ What kind of books do you like to read?\n❓ Do you think an electronic book is a good choice when you're travelling in the summer, and why?" },
+      { id: 47, theme: "Reading", prompt: "From: Kate@mail.uk | Subject: Books\n\n… I'm now reading an amazing book about Thomas Edison, one of the greatest inventors of all time. …\n\n❓ What kind of books do you enjoy?\n❓ Would you like to write a book, and why or why not?\n❓ What qualities are necessary for a good writer?" },
+      { id: 77, theme: "Reading", prompt: "From: Jane@mail.uk | Subject: Books\n\n… My parents ask me if I'd like to get an electronic book as a birthday present. I don't know what to answer as I've never used it actually. …\n\n❓ What is the main advantage of an e-book, in your opinion?\n❓ What kinds of books do you like reading?\n❓ How do you choose a book to read?" },
+      { id: 19, theme: "TV", prompt: "From: Alice@mail.uk | Subject: Watching TV\n\n… My parents say that I watch TV too much. And they are not always happy with the programmes I watch. …\n\n❓ How much time do you watch TV?\n❓ What do you prefer: watching TV or browsing the Internet, and why?\n❓ What else do you do in your free time?" },
+      { id: 40, theme: "TV", prompt: "From: Andrew@mail.uk | Subject: Watching films\n\n… I'm just back home from the cinema, where I saw 'Charlie and the Chocolate Factory' for the third time. I can't agree when people say it's a film for kids. …\n\n❓ Do you prefer watching films at home or at the cinema, and why?\n❓ What kind of films do you like?\n❓ Are cartoons still popular with you and your friends?" },
+      { id: 68, theme: "TV", prompt: "From: Edna@mail.uk | Subject: Watching films\n\n…Yesterday I went to the cinema with my friends. We saw a screen version of the book we are going to discuss in our literature lesson next week. …\n\n❓ Do you prefer to read a book or watch its film adaptation first?\n❓ What kinds of films do you like?\n❓ Do you often go to the cinema, and why yes or no?" },
+      { id: 23, theme: "Mobile Phones", prompt: "From: Emma@mail.uk | Subject: Mobile phones\n\n… My mum still can't download new music into her mobile phone. She says when she was young, there were no mobile phones at all. I just can't imagine that! ...\n\n❓ What do you use your mobile phone for?\n❓ Can you live without your mobile phone and why?\n❓ What other gadgets do you find the most important for you?" },
+      { id: 34, theme: "Internet", prompt: "From: Max@mail.uk | Subject: Robots\n\n… I've just watched a TV series about robots, their past and future. Robots are so cool! If only they could do my homework. ...\n\n❓ What jobs would you like a robot to do at your home?\n❓ What else can robots be used for?\n❓ Do you find science fiction films interesting, why or why not?" },
+      { id: 60, theme: "Internet", prompt: "From: Tom@mail.uk | Subject: Missing my computer\n\n… My laptop is broken and will be at the repair centre for a week, 'cause it's holiday time now. This made me realise how dependent I am on my computer. …\n\n❓ How many hours a week do you usually spend on your computer?\n❓ What do you use it for?\n❓ People of what professions need excellent computer skills, in your view?" },
+      { id: 66, theme: "Internet", prompt: "From: Jack@mail.uk | Subject: Life without gadgets\n\n… We are carrying out an experimental project at school. The idea is to see how our life would change if we gave up all electronic gadgets. …\n\n❓ How many hours a day are you online?\n❓ If you could use only one gadget, what would it be and why?\n❓ What would you do if you had more free time?" },
+      { id: 73, theme: "Internet", prompt: "From: Mary@mail.uk | Subject: Computer\n\n… I can't imagine my life without my computer and the Internet! Now I can write all my stories and immediately send them to my friends to read. …\n\n❓ What do you use your computer for?\n❓ How much time do you spend surfing the Internet?\n❓ What else do you do in your free time?" },
+      { id: 26, theme: "Ecology", prompt: "From: Paul@mail.uk | Subject: Ecological problems\n\n… Yesterday we had a class where we discussed different ecological problems. Our teacher suggested opening an eco-club, where we can do something useful for the environment. …\n\n❓ What ecological problem do you consider the most serious?\n❓ What can young people do to protect the environment?\n❓ Do you think ecological problems should be discussed at school, and why?" },
+      { id: 67, theme: "Ecology", prompt: "From: Mike@mail.uk | Subject: Ecological problems\n\n… One of my friends gets ill very often. The doctor says that it's because he lives in a big city with a poor environment. …\n\n❓ What ecological problems are the most serious in your country?\n❓ What can teenagers do to make their hometown cleaner?\n❓ Would you like to live in a big city or in the country and why?" },
+      { id: 46, theme: "Travelling", prompt: "From: Kate@mail.uk | Subject: Souvenirs\n\n… We often travel. Dad enjoys seeing new places and Mum likes buying souvenirs. …\n\n❓ Why do people buy souvenirs when they travel?\n❓ What's the best souvenir to bring back in your opinion?\n❓ What place would you like to visit?" },
+      { id: 59, theme: "Travelling", prompt: "From: Steve@mail.uk | Subject: Visiting Russia\n\n… Last year I started learning Russian. It's a very difficult language but I'm trying to do my best. I'd like to come to Russia one day to practise it. …\n\n❓ Which season would you recommend for the trip?\n❓ What places are worth seeing in Russia?\n❓ What country would you like to visit and why?" },
+      { id: 62, theme: "Travelling", prompt: "From: James@mail.uk | Subject: Travelling to Russia\n\n… My friend was very impressed by the Moscow Kremlin. He said that Russian architecture is fascinating. I'd like to go to Russia for my holidays, too. …\n\n❓ How do you usually spend your holidays?\n❓ What is the best season for travelling in Russia and why?\n❓ What tourist attractions would you recommend seeing in your country?" },
+      { id: 78, theme: "Travelling", prompt: "From: Maggy@mail.uk | Subject: Travelling\n\n…What a journey! We went by car to Brighton and spent a couple of days at the seaside. I wish we could go there again! …\n\n❓ Why do you think travelling is so popular?\n❓ Where would you like to go?\n❓ How do you prefer to travel?" },
+      { id: 79, theme: "Travelling", prompt: "From: Gerald@mail.uk | Subject: Russian transport\n\n…In my small city we usually travel by buses. Yours is a big country, I wonder how people in Russia get around.\n\n❓ What is the most common way of travelling in Russia?\n❓ Do people often have to go by long-distance trains?\n❓ If you could choose, would you rather travel by train, car or plane, and why?" },
+      { id: 24, theme: "Pets & Animals", prompt: "From: Ben@mail.uk | Subject: Pets\n\n… My cat is big, white and furry. He is such fun! I can't understand people who prefer to live without pets . …\n\n❓ Why don't some people want to have any pets?\n❓ Do you approve of keeping exotic pets like spiders or snakes and why?\n❓ What pets are popular in your country?" },
+      { id: 45, theme: "Pets & Animals", prompt: "From: Ben@mail.uk | Subject: Zoo\n\n… I've just been to the zoo. What lovely animals are there! …\n\n❓ Which do you think is better for animals – to live in the zoo or in the wild, and why?\n❓ What animals are common in your region?\n❓ Have you ever seen any animal in the wild?" },
+      { id: 50, theme: "Pets & Animals", prompt: "From: Kate@mail.uk | Subject: Pets\n\n… My friend has an unusual pet, a hedgehog. He found a small hedgehog in the forest and took it home. …\n\n❓ What pets are most popular in your country?\n❓ Do you approve of keeping wild animals as pets, why or why not?\n❓ What pet do you have or would you like to have?" },
+      { id: 75, theme: "The Weather", prompt: "From: Peter@mail.uk | Subject: Weather\n\n… Today is Sunday, but I feel bored and unhappy. It's already been raining hard for two days and there's nothing to do at home. …\n\n❓ What is your favourite season and why?\n❓ What do you do when the weather is rainy?\n❓ How do you usually spend your weekends?" },
+      { id: 81, theme: "Russia", prompt: "From: Patrick@mail.uk | Subject: A lesson to remember\n\n… At school we talked about the events in the history of our country that we can be proud of.\n\n❓ What is the event in the history of Russia that you are most proud of?\n❓ What historical person do you think best represents the values of your country?\n❓ Why is it important to know the history of your country?\n\n📝 Ask 3 questions about the local environment protection organizations." },
+      { id: 6, theme: "Other", prompt: "From: Ann@mail.uk | Subject: The life of modern teenagers\n\n… I am doing a project about the life of modern teenagers in different countries. I'd like to know about Russian teenagers. …\n\n❓ What time do you usually come back from school?\n❓ What do you like to do in your free time?\n❓ How many foreign languages would you like to speak, and why?" },
+      { id: 32, theme: "Other", prompt: "From: Ann@mail.uk | Subject: My best friend\n\n… Oh, my friend is so charming! Everybody in the class is ready to help her. But, you know, I sometimes think she's just using people to get what she wants. …\n\n❓ What kind of person is your best friend?\n❓ When and where did you meet?\n❓ How do you spend time together?" }
+    ];
+
+    const grid = document.getElementById('taskGrid');
+    const searchInput = document.getElementById('searchInput');
+    const modal = document.getElementById('taskModal');
+    const closeBtn = document.querySelector('.close-btn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    
+    let currentTheme = 'all';
+
+    function renderTasks(filter = '', theme = 'all') {
+      grid.innerHTML = '';
+      const lowerFilter = filter.toLowerCase();
+      
+      tasks.forEach(t => {
+        const matchesSearch = !filter || 
+          t.prompt.toLowerCase().includes(lowerFilter) || 
+          t.theme.toLowerCase().includes(lowerFilter) || 
+          String(t.id).includes(lowerFilter);
+        
+        const matchesTheme = theme === 'all' || t.theme === theme;
+        
+        if (matchesSearch && matchesTheme) {
+          const btn = document.createElement('div');
+          btn.className = 'task-btn';
+          btn.textContent = `№${t.id}`;
+          btn.title = `${t.theme}: ${t.prompt.slice(0, 40)}...`;
+          btn.onclick = () => openTask(t);
+          grid.appendChild(btn);
+        }
+      });
+    }
+
+    function openTask(task) {
+      document.getElementById('modalTheme').textContent = `📁 ${task.theme}`;
+      document.getElementById('modalTitle').textContent = `Задание №${task.id}`;
+      document.getElementById('modalPrompt').textContent = task.prompt;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    searchInput.addEventListener('input', (e) => renderTasks(e.target.value, currentTheme));
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.theme;
+        renderTasks(searchInput.value, currentTheme);
+      });
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
